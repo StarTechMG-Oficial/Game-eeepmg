@@ -1,0 +1,22 @@
+:root{--bg:#120a24;--fg:#f8f8f8;--bt:#3a2470;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120a24}}
+:root[data-theme="dark"]{--bg:#120a24}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:8px 'Press Start 2P',monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{width:min(100vw,calc((100vh - 84px)*1.5));aspect-ratio:3/2;max-width:100vw;image-rendering:pixelated;background:#000;border:3px solid #6a3cd0;border-radius:6px}
+#pad{display:none;width:100%;max-width:420px;justify-content:space-between;align-items:center;padding:0 14px;box-sizing:border-box}
+@media(pointer:coarse){#pad{display:flex}#h{display:none}#actBtn{display:flex}}
+.dp{display:grid;grid-template:repeat(3,46px)/repeat(3,46px)}
+canvas:fullscreen{border:0;border-radius:0}
+button{font:inherit;color:#fff;background:var(--bt);border:2px solid #8a6ad8;border-radius:10px;touch-action:none}
+button:active{background:#8a5af0}
+.ab{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;width:150px}
+.ab button{width:58px;height:58px;border-radius:50%}
+#h{opacity:.65;line-height:1.6;text-align:center;padding:0 8px}
+#actBtn{display:none;position:fixed;bottom:80px;right:16px;width:64px;height:64px;border-radius:50%;font:inherit;color:#fff;background:#e86a3a;border:2px solid #f8a050;z-index:10;touch-action:none;align-items:center;justify-content:center}
+#actBtn:active{background:#f8a050}
+#fsBtn{display:none;position:fixed;bottom:16px;right:16px;width:48px;height:48px;border-radius:50%;font:inherit;color:#fff;background:#3a78c8;border:2px solid #6aa8f0;z-index:10;touch-action:none;align-items:center;justify-content:center;font-size:18px}
+#fsBtn:active{background:#6aa8f0}
+@media(pointer:fine){#actBtn{display:none!important}#fsBtn{display:flex!important}}
+@media(pointer:coarse){#fsBtn{display:flex}}

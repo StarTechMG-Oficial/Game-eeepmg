@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EEEP Miguel Gurgel – Aventura em Desenvolvimento de Sistemas</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<canvas id="c" width="720" height="480"></canvas>
+<div id="pad"><div class="dp">
+<button data-k="arrowup+arrowleft" tabindex="0" aria-label="Mover diagonal superior esquerda" style="grid-area:1/1">◤</button><button data-k="arrowup" tabindex="0" aria-label="Mover para cima" style="grid-area:1/2">▲</button><button data-k="arrowup+arrowright" tabindex="0" aria-label="Mover diagonal superior direita" style="grid-area:1/3">◥</button><button data-k="arrowleft" tabindex="0" aria-label="Mover para esquerda" style="grid-area:2/1">◀</button><button data-k="arrowright" tabindex="0" aria-label="Mover para direita" style="grid-area:2/3">▶</button><button data-k="arrowdown+arrowleft" tabindex="0" aria-label="Mover diagonal inferior esquerda" style="grid-area:3/1">◣</button><button data-k="arrowdown" tabindex="0" aria-label="Mover para baixo" style="grid-area:3/2">▼</button><button data-k="arrowdown+arrowright" tabindex="0" aria-label="Mover diagonal inferior direita" style="grid-area:3/3">◢</button></div>
+<div class="ab"><button data-k="e" tabindex="0" aria-label="Interagir (A)">A</button><button data-k="escape" tabindex="0" aria-label="Voltar/Cancelar (B)">B</button><button data-k="m" tabindex="0" aria-label="Abrir menu (M)">M</button><button data-k="shift" tabindex="0" aria-label="Correr (Shift)">C</button></div></div>
+<button id="actBtn" data-k="e" tabindex="0" aria-label="Interagir">A</button>
+<button id="fsBtn" tabindex="0" aria-label="Tela cheia">⛶</button>
+<div id="h">Setas/WASD: andar (duas teclas = diagonal) · E/Espaço: interagir · Enter: avançar · M: menu · Shift: correr · Esc: voltar</div>
+<script src="js/core/core.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/data/sprites.js"></script>
+<script src="js/render/characters.js"></script>
+<script src="js/art/tiles.js"></script>
+<script src="js/art/cars.js"></script>
+<script src="js/art/trees.js"></script>
+<script src="js/art/cats.js"></script>
+<script src="js/world/school-map.js"></script>
+<script src="js/world/rooms.js"></script>
+<script src="js/world/interiors.js"></script>
+<script src="js/world/signs.js"></script>
+<script src="js/game/npcs.js"></script>
+<script src="js/game/state.js"></script>
+<script src="js/game/dialog.js"></script>
+<script src="js/game/talk.js"></script>
+<script src="js/game/flow.js"></script>
+<script src="js/input/keyboard-touch.js"></script>
+<script src="js/input/name-entry.js"></script>
+<script src="js/input/gamepad.js"></script>
+<script src="js/game/update.js"></script>
+<script src="js/game/effects.js"></script>
+<script src="js/render/draw.js"></script>
+<script src="js/render/graffiti.js"></script>
+<script src="js/render/facade.js"></script>
+<script src="js/render/title-scene.js"></script>
+<script src="js/render/screens.js"></script>
+<script src="js/main.js"></script>
+</body></html>

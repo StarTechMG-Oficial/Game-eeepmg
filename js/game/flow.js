@@ -1,0 +1,8 @@
+// ===== Fluxo: título, criador de avatar, início, transições =====
+function showTitle(){mode='title';say('',0,{o:['Novo jogo','Configurar controle'],cb:i=>{if(i==0)creator(0);else padOpen('title')}})}
+function creator(e){mode='create';CR=0;CE=e;D=null}
+function start(){G={b:{},t:{},v:{},c:{}};cur='fora';P.x=P.tx=78;P.y=P.ty=40;P.d='l';P.mv=0;G.v[cur]=1;mode='play';ov=0;F.a=0;F.d=0;enterMap();ASK=0;say(['Bem-vindo à EEEP Miguel Gurgel, [Nome]!','Sua missão: visitar 3 lugares e conversar com cada pessoa, nesta ordem: primeiro o Laboratório de Hardware, depois o LEI e, por último, o Laboratório de Química.','Siga as setas douradas no chão e entre pelas portas. Aperte M para o menu e N para o mapa.'].map(nm))}
+function go(d){cur=d[3];P.x=P.tx=d[4];P.y=P.ty=d[5];P.d=d[6];G.v[cur]=1;save();enterMap()}
+function arrive(){const d=DOORS.find(e=>e[0]==cur&&e[1]==P.x&&e[2]==P.y);if(d){const gl=nextGoal(),id=d[3];if(gl&&['wc1','wc2','bib','lei','hard','quimica'].includes(id)&&id!=gl.z){A.bad();P.x=P.tx=P.x-DX[P.d];P.y=P.ty=P.y-DY[P.d];P.mv=0;say((G.c[id]?'A porta de '+RN[id]+' foi trancada: você já concluiu esse objetivo.':'Ops! '+RN[id]+' não faz parte do seu objetivo agora.')+' Siga para: '+gl.name+'.');return}A.b(500,.1,'triangle');go(d)}}
+const solid='TWFoafBXnSArybzgvhjqlERPeYNHVCKwUd%8JZIMOLtuim',isDoor=(m,x,y)=>DOORS.some(d=>d[0]==m&&d[1]==x&&d[2]==y);
+function free(x,y){const m=MAPS[cur].m;if(y<0||x<0||y>=m.length||x>=m[0].length)return false;const c=m[y][x];if('DQG'.includes(c)){if(!isDoor(cur,x,y))return false}else if(solid.includes(c))return false;return!NP.some(n=>n.m==cur&&n.x==x&&n.y==y)}
